@@ -150,10 +150,7 @@ if (preg_match("|\/.*\.ics[/?]{0,1}|",$calURL)) {
 			$fh = fopen($myFile, 'w') or die("can't open file");
 
 			set_error_handler(
-			create_function(
-			'$severity, $message, $file, $line',
-			'throw new ErrorException($message, $severity, $severity, $file, $line);'
-			)
+			function($severity, $message, $file, $line) { throw new ErrorException($message, $severity, $severity, $file, $line); }
 			);
 			try {
 				$Datei = curl_get_contents($calURL,$user,$pass);
@@ -171,10 +168,7 @@ if (preg_match("|\/.*\.ics[/?]{0,1}|",$calURL)) {
 			$timeend = microtime(true) - $timestart;
 			//echo "$timeend - Lade Cachefile";
 			set_error_handler(
-			create_function(
-			'$severity, $message, $file, $line',
-			'throw new ErrorException($message, $severity, $severity, $file, $line);'
-			)
+			function($severity, $message, $file, $line) { throw new ErrorException($message, $severity, $severity, $file, $line); }
 			);
 			try {
 				$Datei = file_get_contents($myFile);
@@ -189,10 +183,7 @@ if (preg_match("|\/.*\.ics[/?]{0,1}|",$calURL)) {
 		}
 	} else {
 		set_error_handler(
-		create_function(
-		'$severity, $message, $file, $line',
-		'throw new ErrorException($message, $severity, $severity, $file, $line);'
-		)
+		function($severity, $message, $file, $line) { throw new ErrorException($message, $severity, $severity, $file, $line); }
 		);
 		try {
 			$Datei = curl_get_contents($calURL,$user,$pass);
@@ -207,10 +198,7 @@ if (preg_match("|\/.*\.ics[/?]{0,1}|",$calURL)) {
 	//echo "$timeend - Beginne mit Eintragssplitting\n";
 } else {
 	set_error_handler(
-	create_function(
-	'$severity, $message, $file, $line',
-	'throw new ErrorException($message, $severity, $severity, $file, $line);'
-	)
+	function($severity, $message, $file, $line) { throw new ErrorException($message, $severity, $severity, $file, $line); }
 	);
 	try {
 		$cal = new CalDAVClient( $calURL, $user, $pass, "" );
